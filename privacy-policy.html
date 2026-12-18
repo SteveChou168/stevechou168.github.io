@@ -100,7 +100,7 @@
     <li><strong>麥克風存取：</strong>「拍拍背」使用裝置麥克風進行語音辨識與發音練習功能。語音資料僅在裝置本機處理，不會上傳至任何伺服器。此權限僅在您授權後啟用。</li>
     <li><strong>位置資訊：</strong>「圖書館助手」使用裝置定位功能，協助查詢鄰近圖書館；「QR Code 工具」可選擇性記錄掃描地點的城市／區域。對 QR Code 工具而言，只將城市／區域標籤保存在本機，不保存精確 GPS 座標；若啟用，作業系統或系統 geocoder 可能依平台服務暫時處理位置。QR Code 工具不會把位置資料上傳到開發者管理的伺服器，且可隨時關閉。此權限僅在您授權後啟用。</li>
   </ul>
-  <p>本應用程式<strong>不會</strong>蒐集您的姓名、電子郵件、電話號碼或其他個人身分識別資訊，除非您主動提供。</p>
+  <p>本應用程式<strong>不會</strong>蒐集您的姓名、電子郵件、電話號碼等直接身分資訊，除非您主動提供。</p>
 
   <h2>二、資料使用</h2>
   <p>所蒐集之資料僅用於以下目的：</p>
@@ -207,7 +207,7 @@
     <li><strong>Microphone access:</strong> PaiPaiBei (拍拍背) uses the device microphone for speech recognition and pronunciation practice. Audio data is processed locally on your device and is not uploaded to any server. This permission is only activated with your authorization.</li>
     <li><strong>Location information:</strong> Library Assistant uses device location services to help users find nearby libraries; QR Code Tool can optionally record the city/district of a scan location. For QR Code Tool specifically, only the city/district label is stored locally and precise GPS coordinates are not stored; when enabled, the operating system or its system geocoder may process location transiently through platform services. QR Code Tool does not upload location data to a developer-operated server, and this permission can be disabled at any time. This permission is only activated with your authorization.</li>
   </ul>
-  <p>Our applications <strong>do not</strong> collect your name, email address, phone number, or other personally identifiable information unless you voluntarily provide it.</p>
+  <p>Our applications <strong>do not</strong> collect your name, email address, phone number, or other direct identity details unless you voluntarily provide it.</p>
 
   <h2>2. Use of Data</h2>
   <p>Collected data is used solely for the following purposes:</p>
@@ -297,7 +297,18 @@
   <p>Spell a Home (package com.ziling.ziling) does not require registration or sign-in. Chapter progress, stars, furniture and decor, cat name, hidden-word records, daily stamps, and language preferences are stored locally on your device and are not uploaded to a developer server. You can delete local data by resetting progress in the game or uninstalling it.</p>
   <p>The game uses the Google Mobile Ads SDK to show a home-screen banner and optional rewarded ads that you choose to watch. Google AdMob may process device or advertising identifiers, IP address (which may be used to estimate approximate location), ad and app interaction data, and related diagnostics for ad delivery and measurement, analytics, service maintenance, and fraud prevention. See the <a href="https://policies.google.com/privacy" style="color:var(--accent)">Google Privacy Policy</a> for details. Ad requests are set as not child-directed and limited to G-rated content. Contact: <a href="mailto:iqooalex@gmail.com" style="color:var(--accent)">iqooalex@gmail.com</a>.</p>
 
-  <div class="contact-box">
+    <h2>十四、數字合成對戰專項說明</h2>
+  <p>數字合成對戰（Number Merge Battle，com.tdc.number）不要求註冊或登入，沒有自由文字或語音聊天。遊戲進度、設定及造型主要儲存在裝置上；Android 系統備份可能包含本機資料。解除安裝可移除裝置上的資料，備份副本須透過系統備份設定管理。</p>
+  <p>每日挑戰排行榜會將隨機安裝識別碼、日期、成績和角色頭像代碼傳至我們使用 Cloudflare Workers 建立的伺服器。伺服器將識別碼雜湊後用於區別紀錄；排行榜顯示名次、成績、頭像及衍生編號。連線 IP 可能由 Cloudflare 處理，並用於防止濫用。排行榜資料定期清理；如需查詢或提出刪除請求，請聯絡下方信箱並提供日期和畫面上的編號，我們會依可辨識的資料協助處理。</p>
+  <p>線上對戰使用伺服器中繼配對、房間及遊戲狀態，傳送頭像代碼、房號、遊戲資料與預設表情；對手可看到對戰資訊。中繼會暫存連線與房間資料以提供對戰和短暫重連。同一 Wi-Fi 的區域網路對戰直接在裝置間傳送，資料未經加密，請使用信任的網路。線上排行榜及對戰使用加密連線。</p>
+  <p>本遊戲使用 Google AdMob 提供橫幅及使用者選擇觀看的獎勵廣告。Google 及其合作夥伴可能處理廣告或裝置識別碼、IP 位址、概略位置、互動及診斷資料，用於廣告、成效衡量、安全與防詐。詳見 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>；適用地區的廣告選項可透過遊戲的隱私設定管理。本遊戲不以未滿 13 歲兒童為目標對象。以上專項說明適用於本遊戲可能處理的識別碼與網路資料。</p>
+  <h2>14. Number Merge Battle — Specific Disclosures</h2>
+  <p>Number Merge Battle (com.tdc.number) requires no sign-in and has no free-text or voice chat. Progress, settings and skins are primarily stored on the device; Android backup may retain copies. Uninstalling removes on-device data; manage backups in system settings.</p>
+  <p>The Daily Challenge leaderboard sends a random installation identifier, date, score and avatar code to our server hosted on Cloudflare Workers. The server hashes the identifier; the public leaderboard displays rank, score, avatar and a derived number. Cloudflare may process connection IP addresses, which are also used to prevent abuse. Leaderboard records are periodically cleared. To inquire or request deletion, contact us below with the date and number shown in the game; we will help as far as the record can be identified.</p>
+  <p>Online battles use our relay for matchmaking, rooms and game state, including avatar codes, room codes, game data and preset emotes; opponents can see battle information. The relay temporarily holds connection and room data for play and brief reconnection. Same-Wi-Fi matches transfer data directly between devices without encryption; use a trusted network. Online leaderboard and battle connections are encrypted.</p>
+  <p>The game uses Google AdMob for banner and optional rewarded ads. Google and partners may process advertising or device identifiers, IP address, approximate location, interaction and diagnostic data for advertising, measurement, security and fraud prevention. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; applicable ad privacy options are available in the game. The game is not directed at children under 13. These specific disclosures describe identifiers and network data the game may process.</p>
+
+<div class="contact-box">
     <p style="font-weight:600; color:var(--text); margin-bottom:8px;">聯絡我們 Contact Us</p>
     <p>永動創意工作室</p>
     <p>統一編號：61249892</p>
