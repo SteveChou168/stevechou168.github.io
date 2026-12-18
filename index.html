@@ -1,1 +1,412 @@
-PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUhhbnQiPgo8aGVhZD4KPG1ldGEgY2hhcnNldD0iVVRGLTgiPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEuMCI+CjxtZXRhIG5hbWU9Imdvb2dsZS1zaXRlLXZlcmlmaWNhdGlvbiIgY29udGVudD0ienh0amY2M2lINTJzX013cnVma19kbkpOOUlnbWhHLWhHTGZWc3NqYXNBTSIgLz4KPHRpdGxlPuawuOWLleWJteaEj+W3peS9nOWupCBQZXJwZXR1YWwgTW90aW9uIENyZWF0aXZlIFN0dWRpbzwvdGl0bGU+CjxzdHlsZT4KICBAaW1wb3J0IHVybCgnaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1Ob3RvK1NhbnMrVEM6d2dodEA0MDA7NjAwOzcwMCZmYW1pbHk9RE0rU2Fuczp3Z2h0QDUwMDs2MDA7NzAwJmRpc3BsYXk9c3dhcCcpOwoKICA6cm9vdCB7CiAgICAtLWJnOiAjMGUwZTEwOwogICAgLS1jYXJkOiAjMWExYTFmOwogICAgLS1jYXJkLWhvdmVyOiAjMjIyMjI4OwogICAgLS1ib3JkZXI6ICMyYTJhMzI7CiAgICAtLXRleHQ6ICNlOGU2ZTM7CiAgICAtLXRleHQtZGltOiAjOGE4YTk2OwogICAgLS1hY2NlbnQ6ICNjOGE4NjQ7CiAgICAtLWdyZWVuOiAjNGFkZTgwOwogICAgLS1nYXA6IDEycHg7CiAgICAtLXJhZGl1czogMTZweDsKICB9CgogICogeyBtYXJnaW46IDA7IHBhZGRpbmc6IDA7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KCiAgYm9keSB7CiAgICBmb250LWZhbWlseTogJ05vdG8gU2FucyBUQycsICdETSBTYW5zJywgc2Fucy1zZXJpZjsKICAgIGJhY2tncm91bmQ6IHZhcigtLWJnKTsKICAgIGNvbG9yOiB2YXIoLS10ZXh0KTsKICAgIG1pbi1oZWlnaHQ6IDEwMHZoOwogICAgcGFkZGluZzogMjRweDsKICB9CgogIC5wYWdlIHsKICAgIG1heC13aWR0aDogMTIwMHB4OwogICAgbWFyZ2luOiAwIGF1dG87CiAgfQoKICAvKiBIZWFkZXIgY2FyZCAqLwogIC5oZWFkZXIgewogICAgcGFkZGluZzogNDhweCA4cHggMjRweCA0MHB4OwogIH0KCiAgLmhlYWRlciAubG9nbyB7CiAgICBmb250LXNpemU6IDEycHg7CiAgICBsZXR0ZXItc3BhY2luZzogNnB4OwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGNvbG9yOiB2YXIoLS1hY2NlbnQpOwogICAgZm9udC13ZWlnaHQ6IDYwMDsKICAgIG1hcmdpbi1ib3R0b206IDI0cHg7CiAgfQoKICAuaGVhZGVyIGgxIHsKICAgIGZvbnQtc2l6ZTogY2xhbXAoMzJweCwgNnZ3LCA0OHB4KTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBtYXJnaW4tYm90dG9tOiA4cHg7CiAgfQoKICAuaGVhZGVyIC5lbiB7CiAgICBmb250LWZhbWlseTogJ0RNIFNhbnMnLCBzYW5zLXNlcmlmOwogICAgZm9udC1zaXplOiAxNnB4OwogICAgY29sb3I6IHZhcigtLXRleHQtZGltKTsKICAgIGZvbnQtd2VpZ2h0OiA0MDA7CiAgICBtYXJnaW4tYm90dG9tOiAyOHB4OwogIH0KCiAgLmhlYWRlciAuZGl2aWRlciB7CiAgICB3aWR0aDogNDhweDsKICAgIGhlaWdodDogMnB4OwogICAgYmFja2dyb3VuZDogdmFyKC0tYWNjZW50KTsKICAgIG1hcmdpbi1ib3R0b206IDI4cHg7CiAgfQoKICAuaGVhZGVyIC5kZXNjIHsKICAgIGZvbnQtc2l6ZTogMTZweDsKICAgIGxpbmUtaGVpZ2h0OiAxLjk7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogIH0KCiAgLyogU2VjdGlvbiBsYWJlbCAqLwogIC5zZWN0aW9uLWxhYmVsIHsKICAgIGZvbnQtc2l6ZTogMTFweDsKICAgIGxldHRlci1zcGFjaW5nOiA0cHg7CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgY29sb3I6IHZhcigtLWFjY2VudCk7CiAgICBmb250LXdlaWdodDogNjAwOwogICAgbWFyZ2luOiAyOHB4IDAgMTJweCA0cHg7CiAgfQoKICAvKiBHcmlkICovCiAgLmdyaWQgewogICAgZGlzcGxheTogZ3JpZDsKICAgIGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KDQsIDFmcik7CiAgICBnYXA6IHZhcigtLWdhcCk7CiAgfQoKICBAbWVkaWEgKG1heC13aWR0aDogOTAwcHgpIHsKICAgIC5ncmlkIHsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiByZXBlYXQoMywgMWZyKTsgfQogIH0KCiAgQG1lZGlhIChtYXgtd2lkdGg6IDY0MHB4KSB7CiAgICAuZ3JpZCB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KDIsIDFmcik7IH0KICB9CgogIEBtZWRpYSAobWF4LXdpZHRoOiA0MDBweCkgewogICAgLmdyaWQgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDFmcjsgfQogIH0KCiAgLyogQ2FyZCAqLwogIC5jYXJkIHsKICAgIGJhY2tncm91bmQ6IHZhcigtLWNhcmQpOwogICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYWNjZW50KTsKICAgIGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cyk7CiAgICBwYWRkaW5nOiAyNHB4OwogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgICBnYXA6IDhweDsKICAgIHRyYW5zaXRpb246IGJhY2tncm91bmQgMC4xNXMsIGJvcmRlci1jb2xvciAwLjE1czsKICAgIHRleHQtZGVjb3JhdGlvbjogbm9uZTsKICAgIGNvbG9yOiBpbmhlcml0OwogIH0KCiAgYS5jYXJkOmhvdmVyIHsKICAgIGJhY2tncm91bmQ6IHZhcigtLWNhcmQtaG92ZXIpOwogICAgYm9yZGVyLWNvbG9yOiAjZTBjNDc4OwogIH0KCiAgLmNhcmQuZGltIHsKICAgIGJvcmRlci1jb2xvcjogdmFyKC0tYm9yZGVyKTsKICB9CgogIC5jYXJkIC5pY29uIHsKICAgIHdpZHRoOiA0OHB4OwogICAgaGVpZ2h0OiA0OHB4OwogICAgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIG1hcmdpbi1ib3R0b206IDRweDsKICAgIG9iamVjdC1maXQ6IGNvdmVyOwogIH0KCiAgLmNhcmQgLmljb24tcGxhY2Vob2xkZXIgewogICAgd2lkdGg6IDQ4cHg7CiAgICBoZWlnaHQ6IDQ4cHg7CiAgICBib3JkZXItcmFkaXVzOiAxMnB4OwogICAgbWFyZ2luLWJvdHRvbTogNHB4OwogICAgYmFja2dyb3VuZDogIzJhMmEzMjsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7CiAgICBmb250LXNpemU6IDI0cHg7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICAgIGZsZXgtc2hyaW5rOiAwOwogIH0KCiAgLmNhcmQgLmljb24tZW1vamkgewogICAgZm9udC1zaXplOiAzMnB4OwogICAgbWFyZ2luLWJvdHRvbTogNHB4OwogIH0KCiAgLmNhcmQuYm9vayB7CiAgICBmbGV4LWRpcmVjdGlvbjogcm93OwogICAgZ2FwOiAxNnB4OwogICAgcGFkZGluZzogMDsKICAgIG92ZXJmbG93OiBoaWRkZW47CiAgfQoKICAuY2FyZC5ib29rIGltZyB7CiAgICB3aWR0aDogODBweDsKICAgIGhlaWdodDogMTAwJTsKICAgIG9iamVjdC1maXQ6IGNvdmVyOwogICAgZmxleC1zaHJpbms6IDA7CiAgfQoKICAuY2FyZC5ib29rIC5ib29rLWluZm8gewogICAgcGFkZGluZzogMTZweCAxNnB4IDE2cHggMDsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogICAgZ2FwOiA2cHg7CiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsKICB9CgogIC5jYXJkIC5uYW1lIHsKICAgIGZvbnQtc2l6ZTogMTZweDsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBsaW5lLWhlaWdodDogMS4zOwogIH0KCiAgLmNhcmQgLmRlc2MgewogICAgZm9udC1zaXplOiAxM3B4OwogICAgY29sb3I6IHZhcigtLXRleHQtZGltKTsKICAgIGxpbmUtaGVpZ2h0OiAxLjY7CiAgfQoKICAuY2FyZCAuYmFkZ2UgewogICAgZGlzcGxheTogaW5saW5lLWZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgZ2FwOiA1cHg7CiAgICBtYXJnaW4tdG9wOiA0cHg7CiAgICBmb250LXNpemU6IDEycHg7CiAgICBjb2xvcjogdmFyKC0tZ3JlZW4pOwogICAgZm9udC13ZWlnaHQ6IDYwMDsKICB9CgogIC5jYXJkIC5iYWRnZTo6YmVmb3JlIHsKICAgIGNvbnRlbnQ6ICcnOwogICAgd2lkdGg6IDZweDsKICAgIGhlaWdodDogNnB4OwogICAgYm9yZGVyLXJhZGl1czogNTAlOwogICAgYmFja2dyb3VuZDogdmFyKC0tZ3JlZW4pOwogIH0KCiAgLmNhcmQgLmNvbWluZyB7CiAgICBtYXJnaW4tdG9wOiA0cHg7CiAgICBmb250LXNpemU6IDEycHg7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgZm9udC13ZWlnaHQ6IDUwMDsKICB9CgogIC8qIEZvb3RlciAqLwogIC5mb290ZXIgewogICAgZGlzcGxheTogZmxleDsKICAgIGp1c3RpZnktY29udGVudDogY2VudGVyOwogICAgZ2FwOiAyNHB4OwogICAgZmxleC13cmFwOiB3cmFwOwogICAgbWFyZ2luLXRvcDogMjhweDsKICAgIHBhZGRpbmc6IDIwcHggMDsKICB9CgogIC5mb290ZXIgYSB7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgdGV4dC1kZWNvcmF0aW9uOiBub25lOwogICAgZm9udC1zaXplOiAxM3B4OwogICAgdHJhbnNpdGlvbjogY29sb3IgMC4xNXM7CiAgfQogIC5mb290ZXIgYTpob3ZlciB7IGNvbG9yOiB2YXIoLS1hY2NlbnQpOyB9CgogIC5jb3B5IHsKICAgIHRleHQtYWxpZ246IGNlbnRlcjsKICAgIGZvbnQtc2l6ZTogMTJweDsKICAgIGNvbG9yOiB2YXIoLS10ZXh0LWRpbSk7CiAgICBtYXJnaW4tdG9wOiA4cHg7CiAgICBwYWRkaW5nLWJvdHRvbTogMjRweDsKICB9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgY2xhc3M9InBhZ2UiPgoKICA8ZGl2IGNsYXNzPSJoZWFkZXIiPgogICAgPGRpdiBjbGFzcz0ibG9nbyI+5rC45YuV5Ym15oSPPC9kaXY+CiAgICA8aDE+5rC45YuV5Ym15oSP5bel5L2c5a6kPC9oMT4KICAgIDxwIGNsYXNzPSJlbiI+UGVycGV0dWFsIE1vdGlvbiBDcmVhdGl2ZSBTdHVkaW88L3A+CiAgICA8ZGl2IGNsYXNzPSJkaXZpZGVyIj48L2Rpdj4KICAgIDxwIGNsYXNzPSJkZXNjIj4KICAgICAg5oiR5YCR5omT6YCg5a+m55So44CB5pyJ5rqr5bqm55qE6KGM5YuV5oeJ55So56iL5byP44CCPGJyPgogICAgICDlvp7ml6XluLjlt6XlhbfliLDlibXmhI/nmbzmg7PvvIzorpPnp5HmioDono3lhaXnlJ/mtLvmr4/kuIDliLvjgIIKICAgIDwvcD4KICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0ic2VjdGlvbi1sYWJlbCI+5bey5LiK5p62PC9kaXY+CiAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iaHR0cHM6Ly9wbGF5Lmdvb2dsZS5jb20vc3RvcmUvYXBwcy9kZXRhaWxzP2lkPWNvbS5wZXJwZXR1YWxtb3Rpb24ucmFkaWNhbF9sb29rdXAiPgogICAgICA8aW1nIGNsYXNzPSJpY29uIiBzcmM9InJhZGljYWwtaWNvbi53ZWJwIiBhbHQ9IuaJi+Wvq+eUn+Wtl+W/q+afpSI+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuaJi+Wvq+eUn+Wtl+W/q+afpTwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7miYvlr6vlsLHog73mn6XlnIvlrZfpg6jpppbjgIHms6jpn7PjgIHnrYbnlavjgIHph4vnvqk8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iYmFkZ2UiPkdvb2dsZSBQbGF5PC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iaHR0cHM6Ly9wbGF5Lmdvb2dsZS5jb20vc3RvcmUvYXBwcy9kZXRhaWxzP2lkPWNvbS55b25nZG9uZy5wYWRwbGF5ZXIiPgogICAgICA8aW1nIGNsYXNzPSJpY29uIiBzcmM9Im5pZG8taWNvbi53ZWJwIiBhbHQ9Ik5pZG8gUGxheWVyIj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+TmlkbyBQbGF5ZXI8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+5pys5qmf5b2x6Z+z5pKt5pS+5Zmo77yM5pSv5o+05Y2A57ayIE5BU++8iFNNQu+8ieS4sua1gTwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJiYWRnZSI+R29vZ2xlIFBsYXk8L2Rpdj4KICAgIDwvYT4KICAgIDxhIGNsYXNzPSJjYXJkIiBocmVmPSJodHRwczovL3BsYXkuZ29vZ2xlLmNvbS9zdG9yZS9hcHBzL2RldGFpbHM/aWQ9Y29tLnBhaXBhaWJlaS5hcHAiPgogICAgICA8aW1nIGNsYXNzPSJpY29uIiBzcmM9InBhaXBhaWJlaS1pY29uLndlYnAiIGFsdD0i5ouN5ouN6IOMIj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+5ouN5ouN6IOMPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPuaLjeeFp+OAgeijveWNoeOAgeWIhuS6q+KAlOKAlOipnuW9meWtuOe/kueahOacgOefrei3r+W+kTwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJiYWRnZSI+R29vZ2xlIFBsYXk8L2Rpdj4KICAgIDwvYT4KICAgIDxhIGNsYXNzPSJjYXJkIiBocmVmPSJodHRwczovL3BsYXkuZ29vZ2xlLmNvbS9zdG9yZS9hcHBzL2RldGFpbHM/aWQ9Y29tLnRkYy52ZXJidGVuc2VzLmFwcCI+CiAgICAgIDxpbWcgY2xhc3M9Imljb24iIHNyYz0idGVuc2UtaWNvbi53ZWJwIiBhbHQ9IuiLseiqnuaZguaFi+mAn+WtuCI+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuiLseiqnuaZguaFi+mAn+WtuDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7nlKjjgIzli5XoqZ7mmYLlhYnmqZ/jgI3mkJ7mh4Loi7HmlocgMTIg5pmC5oWLPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImJhZGdlIj5Hb29nbGUgUGxheTwvZGl2PgogICAgPC9hPgogICAgPGEgY2xhc3M9ImNhcmQiIGhyZWY9Imh0dHBzOi8vcGxheS5nb29nbGUuY29tL3N0b3JlL2FwcHMvZGV0YWlscz9pZD1jb20udHBtbC50cG1sX2FwcCI+CiAgICAgIDxpbWcgY2xhc3M9Imljb24iIHNyYz0idHBtbC1pY29uLndlYnAiIGFsdD0i5ZyW5pu46aSo5Yqp5omLIj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+5ZyW5pu46aSo5Yqp5omLPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPui8lemshueuoeeQhuS9oOeahOWcluabuOmkqOWAn+mWsee0gOmMhDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJiYWRnZSI+R29vZ2xlIFBsYXk8L2Rpdj4KICAgIDwvYT4KICAgIDxhIGNsYXNzPSJjYXJkIiBocmVmPSJodHRwczovL3BsYXkuZ29vZ2xlLmNvbS9zdG9yZS9hcHBzL2RldGFpbHM/aWQ9Y29tLnlvbmdkb25nLnN1cGVydm9sdW1ldXAiPgogICAgICA8aW1nIGNsYXNzPSJpY29uIiBzcmM9InN1cGVydm9sdW1ldXAtaWNvbi53ZWJwIiBhbHQ9IlN1cGVyIFZvbHVtZSBVcCI+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPlN1cGVyIFZvbHVtZSBVcCAtIEVRIE1hc3RlcjwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7pn7Pph4/lop7nm4roiIfnrYnljJblmajvvIzkvY7pn7PlvLfljJbjgIHnkrDnuZ7pn7PmlYg8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iYmFkZ2UiPkdvb2dsZSBQbGF5PC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iaHR0cHM6Ly9wbGF5Lmdvb2dsZS5jb20vc3RvcmUvYXBwcy9kZXRhaWxzP2lkPWNvbS50ZGMucXJzY2FubmVyIj4KICAgICAgPGltZyBjbGFzcz0iaWNvbiIgc3JjPSJxci1pY29uLndlYnAiIGFsdD0iUVLmjoPmj4/liqnmiYsiPgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj5RUuaOg+aPj+WKqeaJizwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7lv6vpgJ/nlKLnlJ/oiIfmjoPmj48gUVIgQ29kZTwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJiYWRnZSI+R29vZ2xlIFBsYXk8L2Rpdj4KICAgIDwvYT4KICAgIDxhIGNsYXNzPSJjYXJkIiBocmVmPSJodHRwczovL3BsYXkuZ29vZ2xlLmNvbS9zdG9yZS9hcHBzL2RldGFpbHM/aWQ9Y29tLnRkYy5tYXRoYXBwIj4KICAgICAgPGltZyBjbGFzcz0iaWNvbiIgc3JjPSJtYXRoLWljb24ud2VicCIgYWx0PSLmlbjlrbjpgYrmqILlnJIiPgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj7mlbjlrbjpgYrmqILlnJI8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+5a625bqt5pW45a246YGK5oiy77yM6ZeW6Zec5ou/5pif5pifPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImJhZGdlIj5Hb29nbGUgUGxheTwvZGl2PgogICAgPC9hPgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJzZWN0aW9uLWxhYmVsIj7ljbPlsIfmjqjlh7o8L2Rpdj4KICA8ZGl2IGNsYXNzPSJncmlkIj4KICAgIDxkaXYgY2xhc3M9ImNhcmQgZGltIj4KICAgICAgPGltZyBjbGFzcz0iaWNvbiIgc3JjPSJ6aWxpbmctaWNvbi53ZWJwIiBhbHQ9IuaLvOWHuuS4gOWAi+WutiI+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuaLvOWHuuS4gOWAi+WutjwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7nuarmnKzoi7Hmlofmi7zlrZfpgYrmiLLvvIzmi7zlrZfoo53mvaLkvaDnmoTlrrY8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iY29taW5nIj7ljbPlsIfkuIrmnrY8L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCBkaW0iPgogICAgICA8aW1nIGNsYXNzPSJpY29uIiBzcmM9Im51bWJlci1pY29uLndlYnAiIGFsdD0i5pW45a2X5ZCI5oiQ5bCN5oiwIj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+5pW45a2X5ZCI5oiQ5bCN5oiwPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPuaOieiQveWQiOaIkOebuOWQjOaVuOWtl++8jOeUqOmZt+mYseWNoeWSjOaci+WPi+WwjeaIsDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJjb21pbmciPuWNs+Wwh+S4iuaetjwvZGl2PgogICAgPC9kaXY+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9InNlY3Rpb24tbGFiZWwiPuS4reaWh+WtuOe/kuizh+a6kDwvZGl2PgogIDxkaXYgY2xhc3M9ImdyaWQiPgogICAgPGEgY2xhc3M9ImNhcmQiIGhyZWY9Im11bGFuLmh0bWwiPgogICAgICA8ZGl2IGNsYXNzPSJpY29uLWVtb2ppIj7wn5OWPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuacqOiYreipqSDmnJfoqqblsI7oroA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+5pyo6Jit6Kmp5YWo5paH5pyX6Kqm6IiH5bCO6K6APC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0icGlwYS5odG1sIj4KICAgICAgPGRpdiBjbGFzcz0iaWNvbi1lbW9qaSI+8J+OtTwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj7nkLXnkLbooYwg5pyX6Kqm5bCO6K6APC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPueZveWxheaYk+WQjeevh+WFqOaWh+acl+iqpuiIh+WwjuiugDwvZGl2PgogICAgPC9hPgogICAgPGEgY2xhc3M9ImNhcmQiIGhyZWY9InpoZW5ncWkuaHRtbCI+CiAgICAgIDxkaXYgY2xhc3M9Imljb24tZW1vamkiPuKalO+4jzwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj7mraPmsKPmrYwg5pyX6Kqm5bCO6K6APC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPuaWh+WkqeelpeWQjeevh+WFqOaWh+acl+iqpuiIh+WwjuiugDwvZGl2PgogICAgPC9hPgogICAgPGEgY2xhc3M9ImNhcmQiIGhyZWY9ImNoYW5nZ2FuMS5odG1sIj4KICAgICAgPGRpdiBjbGFzcz0iaWNvbi1lbW9qaSI+8J+SjDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj7plbflubLooYzkuYvkuIA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+5p2O55m95ZCN56+H5YWo5paH5pyX6Kqm6IiH5bCO6K6APC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iY2hhbmdnYW4yLmh0bWwiPgogICAgICA8ZGl2IGNsYXNzPSJpY29uLWVtb2ppIj7wn5KMPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPumVt+W5suihjOS5i+S6jDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7mnY7nmb3lkI3nr4flhajmlofmnJfoqqboiIflsI7oroA8L2Rpdj4KICAgIDwvYT4KICAgIDxhIGNsYXNzPSJjYXJkIiBocmVmPSJqaWFuZ2ppbmppdS5odG1sIj4KICAgICAgPGRpdiBjbGFzcz0iaWNvbi1lbW9qaSI+8J+NtzwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJuYW1lIj7lsIfpgLLphZIg5pyX6Kqm5bCO6K6APC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPuadjueZveWQjeevh+WFqOaWh+acl+iqpuiIh+WwjuiugDwvZGl2PgogICAgPC9hPgogICAgPGEgY2xhc3M9ImNhcmQiIGhyZWY9ImNoYW5naGVuLmh0bWwiPgogICAgICA8ZGl2IGNsYXNzPSJpY29uLWVtb2ppIj7wn5GRPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPumVt+aBqOatjCDmnJfoqqblsI7oroA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+55m95bGF5piT5ZCN56+H5YWo5paH5pyX6Kqm6IiH5bCO6K6APC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iY2h1bm11Lmh0bWwiPgogICAgICA8ZGl2IGNsYXNzPSJpY29uLWVtb2ppIj7wn4y4PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuaYpeaariDmnJfoqqblsI7oroA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+57aT5YW46Kmp56+H5YWo5paH5pyX6Kqm6IiH5bCO6K6APC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0ibGFvamlhbmcuaHRtbCI+CiAgICAgIDxkaXYgY2xhc3M9Imljb24tZW1vamkiPvCfj7k8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+6ICB5bCH6KGMIOacl+iqpuWwjuiugDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJkZXNjIj7njovntq3lkI3nr4flhajmlofmnJfoqqboiIflsI7oroA8L2Rpdj4KICAgIDwvYT4KICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0ic2VjdGlvbi1sYWJlbCI+6Iux6Kqe5a2457+S6LOH5rqQPC9kaXY+CiAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iemlsaW5nLWNvbXBvdW5kLmh0bWwiPgogICAgICA8ZGl2IGNsYXNzPSJpY29uLWVtb2ppIj7wn5SkPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9Im5hbWUiPuWtl+mdiCDoi7Hoqp7mi7zlrZfmjJHmiLA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+6Iux6Kqe5ou85a2X6ZeW6Zec6YGK5oiyPC9kaXY+CiAgICA8L2E+CiAgICA8YSBjbGFzcz0iY2FyZCIgaHJlZj0iZW5nbGlzaC1wYXJ0cy1vZi1zcGVlY2guaHRtbCI+CiAgICAgIDxkaXYgY2xhc3M9Imljb24tZW1vamkiPvCfj7fvuI88L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+6Iux6Kqe6Kme5oCn5pWZ5a24PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImRlc2MiPlPjgIFW44CBTyDkuIDnnIvlsLHmh4LnmoToqZ7mgKfmqJnoqLvmlZnlrbg8L2Rpdj4KICAgIDwvYT4KICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0ic2VjdGlvbi1sYWJlbCI+5paH5a245L2c5ZOBPC9kaXY+CiAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICA8YSBjbGFzcz0iY2FyZCBib29rIiBocmVmPSJodHRwczovL3d3dy5taXJyb3JmaWN0aW9uLmNvbS9tZS9ib29rLzU4MDkyIj4KICAgICAgPGltZyBzcmM9ImNoZW5neHUtY292ZXIucG5nIiBhbHQ9Iueoi+W6jyI+CiAgICAgIDxkaXYgY2xhc3M9ImJvb2staW5mbyI+CiAgICAgICAgPGRpdiBjbGFzcz0ibmFtZSI+56iL5bqPPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iZGVzYyI+6ZW356+H5bCP6Kqq77yM6YCj6LyJ5pa86Y+h5paH5a24PGJyPuS9nOiAhe+8muaeuOadnjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImJhZGdlIj7pj6Hmloflrbgg4oaXPC9kaXY+CiAgICAgIDwvZGl2PgogICAgPC9hPgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJmb290ZXIiPgogICAgPGEgaHJlZj0icHJpdmFjeS1wb2xpY3kuaHRtbCI+6Zqx56eB5qyK5pS/562WPC9hPgogICAgPGEgaHJlZj0ibWFpbHRvOmlxb29hbGV4QGdtYWlsLmNvbSI+6IGv57Wh5oiR5YCRPC9hPgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjb3B5Ij7CqSAyMDI2IOawuOWLleWJteaEj+W3peS9nOWupCBQZXJwZXR1YWwgTW90aW9uIENyZWF0aXZlIFN0dWRpb++8jue1see3qCA2MTI0OTg5MjwvZGl2PgoKPC9kaXY+CjwvYm9keT4KPC9odG1sPgo=
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="zxtjf63iH52s_Mwrufk_dnJN9IgmhG-hGLfVssjasAM" />
+<title>永動創意工作室 Perpetual Motion Creative Studio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=DM+Sans:wght@500;600;700&display=swap');
+
+  :root {
+    --bg: #0e0e10;
+    --card: #1a1a1f;
+    --card-hover: #222228;
+    --border: #2a2a32;
+    --text: #e8e6e3;
+    --text-dim: #8a8a96;
+    --accent: #c8a864;
+    --green: #4ade80;
+    --gap: 12px;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header card */
+  .header {
+    padding: 48px 8px 24px 40px;
+  }
+
+  .header .logo {
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .header h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .header .en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  .header .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .header .desc {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-dim);
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 28px 0 12px 4px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.card:hover {
+    background: var(--card-hover);
+    border-color: #e0c478;
+  }
+
+  .card.dim {
+    border-color: var(--border);
+  }
+
+  .card .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    object-fit: cover;
+  }
+
+  .card .icon-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    background: #2a2a32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--text-dim);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card .icon-emoji {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+
+  .card.book {
+    flex-direction: row;
+    gap: 16px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .card.book img {
+    width: 80px;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .card.book .book-info {
+    padding: 16px 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .card .name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .card .desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .card .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .card .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .card .coming {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    padding: 20px 0;
+  }
+
+  .footer a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s;
+  }
+  .footer a:hover { color: var(--accent); }
+
+  .copy {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    padding-bottom: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo">永動創意</div>
+    <h1>永動創意工作室</h1>
+    <p class="en">Perpetual Motion Creative Studio</p>
+    <div class="divider"></div>
+    <p class="desc">
+      我們打造實用、有溫度的行動應用程式。<br>
+      從日常工具到創意發想，讓科技融入生活每一刻。
+    </p>
+  </div>
+
+  <div class="section-label">已上架</div>
+  <div class="grid">
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.perpetualmotion.radical_lookup">
+      <img class="icon" src="radical-icon.svg" alt="手寫生字快查">
+      <div class="name">手寫生字快查</div>
+      <div class="desc">手寫就能查國字部首、注音、筆畫、釋義</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer">
+      <img class="icon" src="nido-icon.webp" alt="Nido Player">
+      <div class="name">Nido Player</div>
+      <div class="desc">本機影音播放器，支援區網 NAS（SMB）串流</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.paipaibei.app">
+      <img class="icon" src="paipaibei-icon.webp" alt="拍拍背">
+      <div class="name">拍拍背</div>
+      <div class="desc">拍照、製卡、分享——詞彙學習的最短路徑</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.tdc.verbtenses.app">
+      <img class="icon" src="tense-icon.svg" alt="英語時態速學">
+      <div class="name">英語時態速學</div>
+      <div class="desc">用「動詞時光機」搞懂英文 12 時態</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.tpml.tpml_app">
+      <img class="icon" src="tpml-icon.svg" alt="圖書館助手">
+      <div class="name">圖書館助手</div>
+      <div class="desc">輕鬆管理你的圖書館借閱紀錄</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.yongdong.supervolumeup">
+      <img class="icon" src="supervolumeup-icon.svg" alt="Super Volume Up">
+      <div class="name">Super Volume Up - EQ Master</div>
+      <div class="desc">音量增益與等化器，低音強化、環繞音效</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.tdc.qrscanner">
+      <img class="icon" src="qr-icon.svg" alt="QR掃描助手">
+      <div class="name">QR掃描助手</div>
+      <div class="desc">快速產生與掃描 QR Code</div>
+      <div class="badge">Google Play</div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.tdc.mathapp">
+      <img class="icon" src="math-icon.svg" alt="數學遊樂園">
+      <div class="name">數學遊樂園</div>
+      <div class="desc">家庭數學遊戲，闖關拿星星</div>
+      <div class="badge">Google Play</div>
+    </a>
+  </div>
+
+  <div class="section-label">即將推出</div>
+  <div class="grid">
+    <div class="card dim">
+      <img class="icon" src="ziling-icon.svg" alt="拼出一個家">
+      <div class="name">拼出一個家</div>
+      <div class="desc">繪本英文拼字遊戲，拼字裝潢你的家</div>
+      <div class="coming">即將上架</div>
+    </div>
+    <div class="card dim">
+      <img class="icon" src="number-icon.svg" alt="數字合成對戰">
+      <div class="name">數字合成對戰</div>
+      <div class="desc">掉落合成相同數字，用陷阱卡和朋友對戰</div>
+      <div class="coming">即將上架</div>
+    </div>
+  </div>
+
+  <div class="section-label">中文學習資源</div>
+  <div class="grid">
+    <a class="card" href="mulan.html">
+      <div class="icon-emoji">📖</div>
+      <div class="name">木蘭詩 朗誦導讀</div>
+      <div class="desc">木蘭詩全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="pipa.html">
+      <div class="icon-emoji">🎵</div>
+      <div class="name">琵琶行 朗誦導讀</div>
+      <div class="desc">白居易名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="zhengqi.html">
+      <div class="icon-emoji">⚔️</div>
+      <div class="name">正氣歌 朗誦導讀</div>
+      <div class="desc">文天祥名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="changgan1.html">
+      <div class="icon-emoji">💌</div>
+      <div class="name">長干行之一</div>
+      <div class="desc">李白名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="changgan2.html">
+      <div class="icon-emoji">💌</div>
+      <div class="name">長干行之二</div>
+      <div class="desc">李白名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="jiangjinjiu.html">
+      <div class="icon-emoji">🍷</div>
+      <div class="name">將進酒 朗誦導讀</div>
+      <div class="desc">李白名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="changhen.html">
+      <div class="icon-emoji">👑</div>
+      <div class="name">長恨歌 朗誦導讀</div>
+      <div class="desc">白居易名篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="chunmu.html">
+      <div class="icon-emoji">🌸</div>
+      <div class="name">春暮 朗誦導讀</div>
+      <div class="desc">經典詩篇全文朗誦與導讀</div>
+    </a>
+    <a class="card" href="laojiang.html">
+      <div class="icon-emoji">🏹</div>
+      <div class="name">老將行 朗誦導讀</div>
+      <div class="desc">王維名篇全文朗誦與導讀</div>
+    </a>
+  </div>
+
+  <div class="section-label">英語學習資源</div>
+  <div class="grid">
+    <a class="card" href="ziling-compound.html">
+      <div class="icon-emoji">🔤</div>
+      <div class="name">字靈 英語拼字挑戰</div>
+      <div class="desc">英語拼字闖關遊戲</div>
+    </a>
+    <a class="card" href="english-parts-of-speech.html">
+      <div class="icon-emoji">🏷️</div>
+      <div class="name">英語詞性教學</div>
+      <div class="desc">S、V、O 一看就懂的詞性標註教學</div>
+    </a>
+  </div>
+
+  <div class="section-label">文學作品</div>
+  <div class="grid">
+    <a class="card book" href="https://www.mirrorfiction.com/me/book/58092">
+      <img src="chengxu-cover.png" alt="程序">
+      <div class="book-info">
+        <div class="name">程序</div>
+        <div class="desc">長篇小說，連載於鏡文學<br>作者：枸杞</div>
+        <div class="badge">鏡文學 ↗</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <a href="privacy-policy.html">隱私權政策</a>
+    <a href="mailto:iqooalex@gmail.com">聯絡我們</a>
+  </div>
+
+  <div class="copy">© 2026 永動創意工作室 Perpetual Motion Creative Studio．統編 61249892</div>
+
+</div>
+</body>
+</html>
