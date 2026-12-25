@@ -216,6 +216,26 @@
     font-weight: 500;
   }
 
+  /* A card with two links: the whole card opens Google Play, the button opens the website. */
+  .card.duo { position: relative; }
+  .card.duo:hover { background: var(--card-hover); border-color: #e0c478; }
+  .card.duo .links { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card.duo a { text-decoration: none; }
+  .card.duo .main::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  .card.duo .site {
+    position: relative;
+    z-index: 1;
+    margin: -8px 0;
+    padding: 9px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .card.duo .site:hover { background: var(--accent); color: var(--bg); }
+
   /* Footer */
   .footer {
     display: flex;
@@ -301,12 +321,15 @@
       <div class="desc">多碼掃描，掃過的碼都收進圖鑑</div>
       <div class="badge">Google Play</div>
     </a>
-    <a class="card" href="https://play.google.com/store/apps/details?id=com.tdc.mathapp">
-      <img class="icon" src="math-icon.svg" alt="數學遊樂園">
+    <div class="card duo">
+      <img class="icon" src="math-icon.svg" alt="">
       <div class="name">數學遊樂園</div>
       <div class="desc">家庭數學遊戲，闖關拿星星</div>
-      <div class="badge">Google Play</div>
-    </a>
+      <div class="links">
+        <a class="badge main" href="https://play.google.com/store/apps/details?id=com.tdc.mathapp" aria-label="數學遊樂園 Google Play">Google Play</a>
+        <a class="site" href="https://stevechou168.github.io/math-arcade/" aria-label="數學遊樂園官網">官網</a>
+      </div>
+    </div>
     <a class="card" href="https://play.google.com/store/apps/details?id=com.tdc.number">
       <img class="icon" src="number-icon.svg" alt="數字合成對戰">
       <div class="name">數字合成對戰</div>
