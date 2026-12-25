@@ -1,383 +1,524 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<!--
+  拍拍背課程分享頁，同時是全站的 404 頁。
+  s/index.html 與 404.html 內容必須完全相同，改一份就複製到另一份。
+
+  讀得懂的網址：
+    /s/#3/<內容>        新格式，內容不會送到伺服器
+    /s/<內容>           舊格式，由 404.html 接住
+    /Studio/s/<內容>    舊格式
+  <內容> 是 base64url(gzip(課程))，格式見 App 的 course_share.dart。
+-->
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>拍拍背 — 匯入課程</title>
-<meta name="description" content="掃描 QR Code 匯入拍拍背課程">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3F4A8A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2C3563" media="(prefers-color-scheme: dark)">
+<title>拍拍背 SnapVocab</title>
+<meta name="description" content="分享的英文單字課程，用拍拍背匯入後就能練習。">
+<meta property="og:title" content="拍拍背 SnapVocab">
+<meta property="og:description" content="分享的英文單字課程，用拍拍背匯入後就能練習。">
+<link rel="icon" href="data:,">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap');
-
   :root {
-    --bg: #faf9f6;
-    --card: #ffffff;
-    --text: #1a1a1e;
-    --text-dim: #6b6b78;
-    --accent: #ff6b35;
-    --accent-hover: #e55a28;
-    --accent-soft: #fff0ea;
-    --border: #e8e8ec;
-    --radius: 16px;
+    --cover: #3F4A8A;
+    --on-cover: #F3EDE2;
+    --on-cover-dim: #D5D6E6;
+    --ground: #F3EDE2;
+    --ink: #2B3042;
+    --ink-dim: #575B6B;
+    --action: #3F4A8A;
+    --on-action: #FFFFFF;
+    --ribbon: #E0B45C;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cover: #2C3563;
+      --ground: #161B2A;
+      --ink: #ECE7DD;
+      --ink-dim: #AEB2C2;
+      --action: #A7B0E8;
+      --on-action: #161B2A;
+    }
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   body {
-    font-family: 'Noto Sans TC', 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+    font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .column {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* 封面：課程像一本書，靛藍封面配一條書籤帶 */
+  .cover { background: var(--cover); color: var(--on-cover); }
+  .cover .column { padding-top: 24px; padding-bottom: 32px; }
+
+  .ribbon {
+    position: absolute;
+    top: 0;
+    right: 28px;
+    width: 20px;
+    height: 76px;
+    fill: var(--ribbon);
+  }
+
+  .brand {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
+    min-height: 36px;
+    margin-right: 56px;
+    margin-bottom: 44px;
+    font-size: 17px;
+    font-weight: 700;
   }
+  .brand-icon { display: block; flex: none; width: 36px; height: 36px; margin-right: 12px; }
 
-  .container {
-    width: 100%;
-    max-width: 400px;
-    animation: fadeUp 0.5s ease-out;
-  }
+  .lead { margin-bottom: 6px; color: var(--on-cover-dim); }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: 0 2px 24px rgba(0,0,0,0.06), 0 0 0 1px var(--border);
-    overflow: hidden;
-  }
-
-  .card-header {
-    background: var(--accent-soft);
-    padding: 32px 24px 24px;
-    text-align: center;
-  }
-
-  .app-icon {
-    width: 72px; height: 72px;
-    border-radius: 18px;
-    background: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(255,107,53,0.3);
-  }
-
-  .app-icon svg { width: 36px; height: 36px; }
-
-  .app-name {
-    font-family: 'Nunito', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .app-tagline {
-    font-size: 13px;
-    color: var(--text-dim);
-  }
-
-  .course-info {
-    padding: 24px;
-  }
-
-  .course-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--text-dim);
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-
-  .course-name {
-    font-size: 24px;
+  h1 {
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.3;
-    margin-bottom: 16px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    unicode-bidi: isolate;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
   }
+  h1.long { font-size: 26px; }
+  h1.very-long { font-size: 21px; line-height: 1.4; }
 
-  .meta-row {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
+  .facts { margin-top: 16px; }
+  .facts p {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
+  .note { margin-top: 16px; color: var(--on-cover-dim); }
 
-  .meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--text-dim);
-  }
+  main .column { padding-top: 28px; padding-bottom: 32px; }
+  .actions { display: flex; flex-direction: column; }
+  #about { margin-bottom: 12px; }
 
-  .meta-item svg {
-    width: 16px; height: 16px;
-    flex-shrink: 0;
-    color: var(--accent);
-  }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin-bottom: 24px;
-  }
-
-  .download-btn {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
+  .button {
+    margin-top: 12px;
+    padding: 13px 20px;
+    border: 1.5px solid var(--action);
+    border-radius: 14px;
+    color: var(--action);
+    font-size: 17px;
     font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
+    line-height: 1.5;
     text-align: center;
     text-decoration: none;
-    transition: background 0.2s;
   }
-  .download-btn:hover { background: var(--accent-hover); }
+  .actions .primary { order: -1; background: var(--action); color: var(--on-action); }
+  .button:active { opacity: 0.8; }
 
-  .hint {
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-top: 16px;
-    line-height: 1.6;
-  }
+  .steps { margin-top: 20px; }
 
-  .card-footer {
-    padding: 0 24px 24px;
-  }
+  main a { color: var(--action); }
 
-  /* Error state */
-  .error-state {
-    padding: 48px 24px;
-    text-align: center;
-  }
-  .error-state p {
-    color: var(--text-dim);
-    font-size: 15px;
-    line-height: 1.7;
-  }
+  details { margin-top: 12px; color: var(--ink-dim); }
+  summary { padding: 8px 0; color: var(--ink); cursor: pointer; }
+  details p { padding-bottom: 8px; }
+  details a { display: inline-block; padding: 8px 0; }
 
-  /* Loading */
-  .loading {
-    padding: 48px 24px;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 14px;
-  }
+  footer a { display: inline-block; padding: 12px 0; color: var(--ink-dim); font-size: 14px; }
 
-  .studio-link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12px;
-  }
-  .studio-link a {
-    color: var(--text-dim);
-    text-decoration: none;
+  a:focus, summary:focus { outline: 3px solid var(--ribbon); outline-offset: 3px; }
+  a:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+
+  @media (max-width: 359px) {
+    .column { padding-left: 20px; padding-right: 20px; }
+    .cover .column { padding-top: 20px; padding-bottom: 24px; }
+    .brand { margin-bottom: 28px; }
+    h1 { font-size: 28px; }
+    main .column { padding-top: 20px; }
+    #about { margin-bottom: 6px; }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="card" id="card">
-    <div class="loading" id="loading">解析課程資料中⋯⋯</div>
+<header class="cover">
+  <div class="column">
+    <svg class="ribbon" viewBox="0 0 20 76" aria-hidden="true"><path d="M0 0h20v76l-10-9-10 9z"/></svg>
+    <div class="brand">
+      <!-- 換圖示只改這一個元素，例如 <img id="brand-icon" class="brand-icon" src="/圖檔" alt=""> -->
+      <svg id="brand-icon" class="brand-icon" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#F3EDE2"/>
+        <rect x="8" y="14.5" width="14" height="7" rx="1.5" fill="#E0B45C"/>
+        <path d="M8 10.5h20M8 18h20M8 25.5h13" stroke="#2B3042" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span id="brand-name">拍拍背 SnapVocab</span>
+    </div>
+    <p class="lead" id="lead" hidden></p>
+    <h1 id="title"></h1>
+    <div class="facts" id="facts" hidden>
+      <p id="count"></p>
+      <p id="author" hidden></p>
+    </div>
+    <p class="note" id="note" hidden></p>
   </div>
-  <div class="studio-link">
-    <a href="/Studio/">永動創意工作室</a>
+</header>
+
+<main>
+  <div class="column">
+    <p id="about" hidden></p>
+    <div class="actions">
+      <a class="button" id="open" hidden></a>
+      <a class="button" id="download" hidden></a>
+      <a class="button primary" id="home" href="/" hidden></a>
+    </div>
+    <p class="steps" id="steps" hidden></p>
+    <details id="help" hidden>
+      <summary id="help-title"></summary>
+      <p id="help-body"></p>
+      <a id="external" hidden></a>
+    </details>
+    <noscript>
+      <p>這一頁需要 JavaScript 才能打開課程。</p>
+      <p lang="en">This page needs JavaScript to open the course.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.paipaibei.app">Google Play</a></p>
+    </noscript>
   </div>
-</div>
+</main>
+
+<footer>
+  <div class="column"><a id="studio" href="/">永動創意工作室</a></div>
+</footer>
 
 <script>
-(function() {
-  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.paipaibei.app';
-  const SCHEME = 'snapeng://3/';
+// 語法刻意保守：沒有 DecompressionStream 的舊瀏覽器也要跑得動。
+(function () {
+  'use strict';
 
-  // Extract payload from URL path: /s/<payload> or /Studio/s/<payload>
-  const path = window.location.pathname;
-  const match = path.match(/\/s\/(.+)$/);
+  const PACKAGE = 'com.paipaibei.app';
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+  const SHARE_VERSION = 3;
 
-  if (!match) {
-    showError();
-    return;
-  }
+  // 上限跟 App 的 course_share.dart 一致。
+  const MAX_PAYLOAD_CHARS = 4096;
+  const MAX_COURSE_BYTES = 4096;
+  const MAX_WORDS = 500;
 
-  const payload = match[1];
-
-  // Try opening app first
-  tryOpenApp(payload);
-
-  // Decode and show landing page
-  try {
-    const binary = base64urlDecode(payload);
-    gunzip(binary).then(data => {
-      const course = parseCourse(data);
-      showCourse(course, payload);
-    }).catch(() => {
-      // If gunzip fails, try parsing raw (maybe not gzipped)
-      try {
-        const course = parseCourse(binary);
-        showCourse(course, payload);
-      } catch(e) {
-        showError();
-      }
-    });
-  } catch(e) {
-    showError();
-  }
-
-  function tryOpenApp(payload) {
-    // Try custom scheme
-    const intentUrl = `intent://3/${payload}#Intent;scheme=snapeng;package=com.paipaibei.app;end`;
-    const ua = navigator.userAgent.toLowerCase();
-
-    if (ua.includes('android')) {
-      // Android: use intent URL
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.src = intentUrl;
-      document.body.appendChild(iframe);
-      setTimeout(() => iframe.remove(), 2000);
-    } else if (ua.includes('iphone') || ua.includes('ipad')) {
-      // iOS: try custom scheme
-      window.location.href = SCHEME + payload;
+  const STRINGS = {
+    zh: {
+      app: '拍拍背',
+      studio: '永動創意工作室',
+      lead: '有人分享了一份英文單字課程',
+      untitled: '分享的課程',
+      count: function (n) { return n + ' 個單字'; },
+      author: function (name) { return '分享者：' + name; },
+      nameUnavailable: '這個瀏覽器讀不出課名，不影響匯入。',
+      about: '拍拍背是背英文單字的 App。匯入這一課，就能用手機練習這些單字。',
+      aboutApp: '拍拍背是背英文單字的 App，可以匯入老師或同學分享的課程。',
+      open: '打開拍拍背',
+      download: '下載拍拍背',
+      viewOnPlay: '到 Google Play 查看',
+      update: '到 Google Play 更新',
+      steps: '還沒安裝的話，先下載。裝好後回到這一頁，按「打開拍拍背」，就能匯入。',
+      helpTitle: '按了沒有打開？',
+      helpBody: 'LINE 等 App 內建的瀏覽器可能會擋住。從畫面上的選單選擇用瀏覽器開啟這一頁，再按一次「打開拍拍背」。',
+      external: '用瀏覽器開啟這一頁',
+      ios: '拍拍背目前只有 Android 版，iPhone 和 iPad 不能安裝。請改用 Android 手機掃 QR Code，或把這個連結傳到 Android 手機打開。',
+      desktop: '拍拍背目前只有 Android 版。請用 Android 手機掃 QR Code，或把這個連結傳到手機打開。',
+      brokenTitle: '這份課程讀不出來',
+      brokenBody: '連結可能不完整。請重新掃描 QR Code，或請對方再傳一次連結。',
+      emptyTitle: '這個連結沒有課程',
+      newerTitle: '需要更新拍拍背',
+      newerBody: '這份課程是用比較新的版本分享的。請先更新 App，再回到這一頁打開。',
+      notFoundTitle: '找不到這個網頁',
+      notFoundBody: '網址可能打錯了，或是這一頁已經移走。',
+      home: '回首頁'
+    },
+    en: {
+      app: 'SnapVocab',
+      studio: 'Perpetual Motion Creative Studio',
+      lead: 'Someone shared a vocabulary course',
+      untitled: 'Shared course',
+      count: function (n) { return n === 1 ? '1 word' : n + ' words'; },
+      author: function (name) { return 'Shared by ' + name; },
+      nameUnavailable: 'This browser can’t read the course name. You can still import the course.',
+      about: 'SnapVocab is an app for learning English words. Import this course to practice its words on your phone.',
+      aboutApp: 'SnapVocab is an app for learning English words. It can import courses shared by teachers and classmates.',
+      open: 'Open SnapVocab',
+      download: 'Download SnapVocab',
+      viewOnPlay: 'View on Google Play',
+      update: 'Update on Google Play',
+      steps: 'If you don’t have the app, download it first. Then come back to this page and tap “Open SnapVocab” to import the course.',
+      helpTitle: 'Didn’t open?',
+      helpBody: 'Browsers built into apps such as LINE may block it. Use the menu on screen to open this page in your browser, then tap “Open SnapVocab” again.',
+      external: 'Open this page in your browser',
+      ios: 'SnapVocab is only available for Android and can’t be installed on iPhone or iPad. Scan the QR code with an Android phone, or send this link to one.',
+      desktop: 'SnapVocab is only available for Android. Scan the QR code with an Android phone, or send this link to one.',
+      brokenTitle: 'This course could not be read',
+      brokenBody: 'The link may be incomplete. Scan the QR code again, or ask for the link to be sent again.',
+      emptyTitle: 'This link has no course',
+      newerTitle: 'SnapVocab needs an update',
+      newerBody: 'This course was shared from a newer version. Update the app, then come back to this page to open it.',
+      notFoundTitle: 'Page not found',
+      notFoundBody: 'The address may be mistyped, or the page may have moved.',
+      home: 'Go to the home page'
     }
+  };
+
+  const isChinese = /^zh/i.test(navigator.language || '');
+  const t = isChinese ? STRINGS.zh : STRINGS.en;
+  document.documentElement.lang = isChinese ? 'zh-Hant-TW' : 'en';
+
+  const ua = navigator.userAgent;
+  const isAndroid = /Android/i.test(ua);
+  // iPadOS 預設自稱是 Mac，用觸控點數分辨。
+  const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isLine = /\bLine\//i.test(ua);
+  const isInAppBrowser = isLine || /FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(ua);
+
+  // 同一個分頁再掃另一個 QR 時只有 # 後面會變，不會重新載入。
+  let renderId = 0;
+  window.addEventListener('hashchange', render);
+  render();
+
+  function render() {
+    const id = ++renderId;
+    const link = readLink(location.pathname, location.hash);
+
+    if (link.kind === 'notFound') return showNotFound();
+    if (link.kind === 'empty') return showProblem(t.emptyTitle);
+    if (link.kind === 'broken') return showProblem(t.brokenTitle);
+    if (link.version > SHARE_VERSION) return showNewer(link);
+
+    let packed;
+    try {
+      packed = decodeBase64Url(link.payload);
+      if (packed[0] !== 0x1f || packed[1] !== 0x8b) throw new Error('not gzip');
+    } catch (e) {
+      return showProblem(t.brokenTitle);
+    }
+
+    if (typeof DecompressionStream === 'undefined') return showCourse(link, null);
+
+    gunzip(packed).then(parseCourse).then(
+      function (course) { if (id === renderId) showCourse(link, course); },
+      function () { if (id === renderId) showProblem(t.brokenTitle); }
+    );
   }
 
-  function base64urlDecode(str) {
-    // base64url → base64
-    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (b64.length % 4) b64 += '=';
-    const bin = atob(b64);
+  // ---- 網址 ----
+
+  function readLink(path, hash) {
+    if (/^(\/Studio)?\/s\/(index\.html)?$/i.test(path)) {
+      const fragment = safeDecode(hash.slice(1));
+      if (fragment === '') return { kind: 'empty' };
+      const m = /^(\d{1,3})\/([A-Za-z0-9_-]+=*)$/.exec(fragment);
+      if (!m || m[2].length > MAX_PAYLOAD_CHARS) return { kind: 'broken' };
+      return { kind: 'course', version: Number(m[1]), payload: m[2] };
+    }
+
+    const inPath = /^(?:\/Studio)?\/s\/([^/]+)\/?$/i.exec(path);
+    const payload = inPath ? safeDecode(inPath[1]) : '';
+    // gzip 的 base64 一律以 H4sI 開頭；最短的課程也超過 40 個字元。其他的當一般網址。
+    if (!/^H4sI/.test(payload) && !/^[A-Za-z0-9_-]{40,}=*$/.test(payload)) return { kind: 'notFound' };
+    if (!/^[A-Za-z0-9_-]+=*$/.test(payload) || payload.length > MAX_PAYLOAD_CHARS) return { kind: 'broken' };
+    return { kind: 'course', version: SHARE_VERSION, payload: payload };
+  }
+
+  function safeDecode(text) {
+    try { return decodeURIComponent(text); } catch (e) { return text; }
+  }
+
+  // payload 只會是 base64url 字元（readLink 檢查過），可以直接放進 intent。
+  function intentUrl(link) {
+    return 'intent://' + link.version + '/' + link.payload +
+      '#Intent;scheme=snapeng;package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
+  }
+
+  // ---- 課程內容 ----
+
+  function decodeBase64Url(text) {
+    const bin = atob(text.replace(/=+$/, '').replace(/-/g, '+').replace(/_/g, '/'));
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
   }
 
-  async function gunzip(data) {
-    const ds = new DecompressionStream('gzip');
-    const writer = ds.writable.getWriter();
-    writer.write(data);
-    writer.close();
-    const reader = ds.readable.getReader();
-    const chunks = [];
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
+  // 邊解邊算大小，超過上限就停，不讓惡意內容撐爆記憶體。
+  async function gunzip(packed) {
+    const stream = new DecompressionStream('gzip');
+    const writer = stream.writable.getWriter();
+    const ignore = function () {}; // 錯誤由讀取端回報
+    writer.write(packed).catch(ignore);
+    writer.close().catch(ignore);
+
+    const reader = stream.readable.getReader();
+    const out = new Uint8Array(MAX_COURSE_BYTES);
+    let size = 0;
+    for (;;) {
+      const step = await reader.read();
+      if (step.done) return out.subarray(0, size);
+      if (size + step.value.length > MAX_COURSE_BYTES) {
+        reader.cancel().catch(ignore);
+        throw new Error('too large');
+      }
+      out.set(step.value, size);
+      size += step.value.length;
     }
-    const total = chunks.reduce((s, c) => s + c.length, 0);
-    const result = new Uint8Array(total);
-    let offset = 0;
-    for (const c of chunks) {
-      result.set(c, offset);
-      offset += c.length;
+  }
+
+  // 檢查跟 App 的 decodeCourseShare 一致：App 匯入不了的，這裡也當作讀不出來。
+  function parseCourse(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let pos = 5; // 字典版本 1 byte、課程指紋 4 bytes
+
+    function readText() {
+      const length = view.getUint8(pos++);
+      if (pos + length > bytes.length) throw new Error('truncated');
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(pos, pos + length));
+      pos += length;
+      return cleanText(text);
     }
-    return result;
+
+    const name = readText();
+    const author = readText();
+    const wordCount = view.getUint16(pos);
+    pos += 2;
+    if (wordCount === 0 || wordCount > MAX_WORDS) throw new Error('bad word count');
+    if (pos + wordCount * 2 > bytes.length) throw new Error('truncated');
+    return { name: name, author: author, wordCount: wordCount };
   }
 
-  function parseCourse(buf) {
-    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-    let pos = 0;
-
-    const dictVersion = view.getUint8(pos); pos += 1;
-    const courseId = view.getUint32(pos); pos += 4;
-
-    const nameLen = view.getUint8(pos); pos += 1;
-    const name = new TextDecoder().decode(buf.slice(pos, pos + nameLen)); pos += nameLen;
-
-    const authorLen = view.getUint8(pos); pos += 1;
-    const author = authorLen > 0
-      ? new TextDecoder().decode(buf.slice(pos, pos + authorLen))
-      : '';
-    pos += authorLen;
-
-    const wordCount = view.getUint16(pos); pos += 2;
-
-    return { dictVersion, courseId, name, author, wordCount };
+  // 拿掉控制字元與改變文字方向的字元，避免外部文字弄亂畫面。
+  function cleanText(text) {
+    return text
+      .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+      .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\s]+/g, ' ')
+      .trim();
   }
 
-  function showCourse(course, payload) {
-    document.getElementById('card').innerHTML = `
-      <div class="card-header">
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            <line x1="8" y1="7" x2="16" y2="7"/>
-            <line x1="8" y1="11" x2="13" y2="11"/>
-          </svg>
-        </div>
-        <div class="app-name">拍拍背</div>
-        <div class="app-tagline">拍照、製卡、分享</div>
-      </div>
-      <div class="course-info">
-        <div class="course-label">共享課程</div>
-        <div class="course-name">${esc(course.name)}</div>
-        <div class="meta-row">
-          ${course.author ? `
-          <div class="meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-            ${esc(course.author)}
-          </div>` : ''}
-          <div class="meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-            ${course.wordCount} 個單字
-          </div>
-        </div>
-        <div class="divider"></div>
-      </div>
-      <div class="card-footer">
-        <a class="download-btn" href="${PLAY_URL}">下載拍拍背</a>
-        <p class="hint">下載後重新掃描 QR Code 即可匯入課程</p>
-      </div>
-    `;
+  // ---- 畫面 ----
+
+  function el(id) { return document.getElementById(id); }
+
+  // 外部文字一律走 textContent。
+  function put(id, text) {
+    el(id).textContent = text || '';
+    el(id).hidden = !text;
   }
 
-  function showError() {
-    document.getElementById('card').innerHTML = `
-      <div class="card-header">
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </div>
-        <div class="app-name">拍拍背</div>
-        <div class="app-tagline">拍照、製卡、分享</div>
-      </div>
-      <div class="error-state">
-        <p>無法解析課程連結。<br>請重新掃描 QR Code，或直接下載拍拍背。</p>
-      </div>
-      <div class="card-footer">
-        <a class="download-btn" href="${PLAY_URL}">下載拍拍背</a>
-      </div>
-    `;
+  function reset(title, brand) {
+    ['lead', 'facts', 'author', 'note', 'about', 'open', 'download', 'home', 'steps', 'help', 'external']
+      .forEach(function (id) { el(id).hidden = true; });
+    put('brand-name', brand);
+    el('brand-icon').style.display = brand === t.app ? '' : 'none';
+    put('studio', brand === t.studio ? '' : t.studio);
+
+    put('title', title);
+    let width = 0;
+    for (let i = 0; i < title.length; i++) width += title.charCodeAt(i) > 0x2e7f ? 2 : 1;
+    el('title').className = width > 80 ? 'very-long' : width > 36 ? 'long' : '';
+    document.title = title + ' | ' + brand;
   }
 
-  function esc(s) {
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
+  function showCourse(link, course) {
+    reset(course && course.name || t.untitled, t.app);
+    put('lead', t.lead);
+    if (course) {
+      put('count', t.count(course.wordCount));
+      put('author', course.author && t.author(course.author));
+      el('facts').hidden = false;
+    } else {
+      put('note', t.nameUnavailable);
+    }
+
+    put('about', t.about);
+    if (isAndroid) {
+      showOpen(link, true);
+      showDownload(t.download, false);
+      put('steps', t.steps);
+    } else {
+      showOtherDevice();
+    }
+  }
+
+  function showNewer(link) {
+    reset(t.newerTitle, t.app);
+    if (isAndroid) {
+      put('about', t.newerBody);
+      showDownload(t.update, true);
+      showOpen(link, false);
+    } else {
+      put('about', t.aboutApp);
+      showOtherDevice();
+    }
+  }
+
+  function showProblem(title) {
+    reset(title, t.app);
+    put('note', t.brokenBody);
+    put('about', t.aboutApp);
+    if (isAndroid) showDownload(t.download, true);
+    else showOtherDevice();
+  }
+
+  function showNotFound() {
+    reset(t.notFoundTitle, t.studio);
+    put('note', t.notFoundBody);
+    put('home', t.home);
+  }
+
+  function showOpen(link, primary) {
+    el('open').classList.toggle('primary', primary);
+    el('open').href = intentUrl(link);
+    put('open', t.open);
+
+    put('help-title', t.helpTitle);
+    put('help-body', t.helpBody);
+    el('help').hidden = false;
+    el('help').open = isInAppBrowser;
+    if (isLine) {
+      // LINE 看到這個參數會改用手機的瀏覽器開啟。
+      el('external').href = location.pathname + '?openExternalBrowser=1' + location.hash;
+      put('external', t.external);
+    }
+  }
+
+  function showDownload(label, primary) {
+    el('download').href = PLAY_URL;
+    el('download').classList.toggle('primary', primary);
+    put('download', label);
+  }
+
+  function showOtherDevice() {
+    showDownload(t.viewOnPlay, false);
+    put('steps', isIos ? t.ios : t.desktop);
   }
 })();
 </script>
