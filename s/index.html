@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <!--
-  拍拍背課程分享頁，同時是全站的 404 頁。
+  英語課程速成（PageVocab）課程分享頁，同時是全站的 404 頁。
   s/index.html 與 404.html 內容必須完全相同，改一份就複製到另一份。
 
   讀得懂的網址：
     /s/#3/<內容>        新格式，內容不會送到伺服器
     /s/<內容>           舊格式，由 404.html 接住
     /Studio/s/<內容>    舊格式
+  有些 App 轉傳連結時會把 # 與後面的 / 編碼成 %23、%2F，也讀得懂。
   <內容> 是 base64url(gzip(課程))，格式見 App 的 course_share.dart。
 -->
 <html lang="zh-Hant-TW">
@@ -19,11 +20,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3F4A8A" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2C3563" media="(prefers-color-scheme: dark)">
-<title>拍拍背 SnapVocab</title>
-<meta name="description" content="分享的英文單字課程，用拍拍背匯入後就能練習。">
-<meta property="og:title" content="拍拍背 SnapVocab">
-<meta property="og:description" content="分享的英文單字課程，用拍拍背匯入後就能練習。">
-<link rel="icon" href="data:,">
+<title>英語課程速成 PageVocab</title>
+<meta name="description" content="分享的英文單字課程，用「英語課程速成」匯入後就能練習。">
+<meta property="og:title" content="英語課程速成 PageVocab">
+<meta property="og:description" content="分享的英文單字課程，用「英語課程速成」匯入後就能練習。">
+<meta property="og:image" content="https://stevechou168.github.io/pagevocab-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" id="favicon" type="image/png" href="/pagevocab-icon.png">
 <style>
   :root {
     --cover: #3F4A8A;
@@ -91,7 +96,8 @@
     font-size: 17px;
     font-weight: 700;
   }
-  .brand-icon { display: block; flex: none; width: 36px; height: 36px; margin-right: 12px; }
+  .brand-icon { flex: none; margin-right: 12px; }
+  .brand-icon img { display: block; width: 36px; height: 36px; border-radius: 8px; }
 
   .lead { margin-bottom: 6px; color: var(--on-cover-dim); }
 
@@ -171,13 +177,11 @@
   <div class="column">
     <svg class="ribbon" viewBox="0 0 20 76" aria-hidden="true"><path d="M0 0h20v76l-10-9-10 9z"/></svg>
     <div class="brand">
-      <!-- 換圖示只改這一個元素，例如 <img id="brand-icon" class="brand-icon" src="/圖檔" alt=""> -->
-      <svg id="brand-icon" class="brand-icon" viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="8" fill="#F3EDE2"/>
-        <rect x="8" y="14.5" width="14" height="7" rx="1.5" fill="#E0B45C"/>
-        <path d="M8 10.5h20M8 18h20M8 25.5h13" stroke="#2B3042" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      <span id="brand-name">拍拍背 SnapVocab</span>
+      <picture id="brand-icon" class="brand-icon">
+        <source srcset="/pagevocab-icon.webp" type="image/webp">
+        <img src="/pagevocab-icon.png" width="36" height="36" alt="">
+      </picture>
+      <span id="brand-name">英語課程速成 PageVocab</span>
     </div>
     <p class="lead" id="lead" hidden></p>
     <h1 id="title"></h1>
@@ -231,58 +235,58 @@
 
   const STRINGS = {
     zh: {
-      app: '拍拍背',
+      app: '英語課程速成',
       studio: '永動創意工作室',
       lead: '有人分享了一份英文單字課程',
       untitled: '分享的課程',
       count: function (n) { return n + ' 個單字'; },
       author: function (name) { return '分享者：' + name; },
       nameUnavailable: '這個瀏覽器讀不出課名，不影響匯入。',
-      about: '拍拍背是背英文單字的 App。匯入這一課，就能用手機練習這些單字。',
-      aboutApp: '拍拍背是背英文單字的 App，可以匯入老師或同學分享的課程。',
-      open: '打開拍拍背',
-      download: '下載拍拍背',
+      about: '「英語課程速成」是背英文單字的 App。匯入這一課，就能用手機練習這些單字。',
+      aboutApp: '「英語課程速成」是背英文單字的 App，可以匯入老師或同學分享的課程。',
+      open: '打開英語課程速成',
+      download: '下載英語課程速成',
       viewOnPlay: '到 Google Play 查看',
       update: '到 Google Play 更新',
-      steps: '還沒安裝的話，先下載。裝好後回到這一頁，按「打開拍拍背」，就能匯入。',
+      steps: '還沒安裝的話，先下載。裝好後回到這一頁，按「打開英語課程速成」，就能匯入。',
       helpTitle: '按了沒有打開？',
-      helpBody: 'LINE 等 App 內建的瀏覽器可能會擋住。從畫面上的選單選擇用瀏覽器開啟這一頁，再按一次「打開拍拍背」。',
+      helpBody: 'LINE 等 App 內建的瀏覽器可能會擋住。從畫面上的選單選擇用瀏覽器開啟這一頁，再按一次「打開英語課程速成」。',
       external: '用瀏覽器開啟這一頁',
-      ios: '拍拍背目前只有 Android 版，iPhone 和 iPad 不能安裝。請改用 Android 手機掃 QR Code，或把這個連結傳到 Android 手機打開。',
-      desktop: '拍拍背目前只有 Android 版。請用 Android 手機掃 QR Code，或把這個連結傳到手機打開。',
+      ios: '「英語課程速成」目前只有 Android 版，iPhone 和 iPad 不能安裝。請改用 Android 手機掃 QR Code，或把這個連結傳到 Android 手機打開。',
+      desktop: '「英語課程速成」目前只有 Android 版。請用 Android 手機掃 QR Code，或把這個連結傳到手機打開。',
       brokenTitle: '這份課程讀不出來',
       brokenBody: '連結可能不完整。請重新掃描 QR Code，或請對方再傳一次連結。',
       emptyTitle: '這個連結沒有課程',
-      newerTitle: '需要更新拍拍背',
+      newerTitle: '需要更新 App',
       newerBody: '這份課程是用比較新的版本分享的。請先更新 App，再回到這一頁打開。',
       notFoundTitle: '找不到這個網頁',
       notFoundBody: '網址可能打錯了，或是這一頁已經移走。',
       home: '回首頁'
     },
     en: {
-      app: 'SnapVocab',
+      app: 'PageVocab',
       studio: 'Perpetual Motion Creative Studio',
       lead: 'Someone shared a vocabulary course',
       untitled: 'Shared course',
       count: function (n) { return n === 1 ? '1 word' : n + ' words'; },
       author: function (name) { return 'Shared by ' + name; },
       nameUnavailable: 'This browser can’t read the course name. You can still import the course.',
-      about: 'SnapVocab is an app for learning English words. Import this course to practice its words on your phone.',
-      aboutApp: 'SnapVocab is an app for learning English words. It can import courses shared by teachers and classmates.',
-      open: 'Open SnapVocab',
-      download: 'Download SnapVocab',
+      about: 'PageVocab is an app for learning English words. Import this course to practice its words on your phone.',
+      aboutApp: 'PageVocab is an app for learning English words. It can import courses shared by teachers and classmates.',
+      open: 'Open PageVocab',
+      download: 'Download PageVocab',
       viewOnPlay: 'View on Google Play',
       update: 'Update on Google Play',
-      steps: 'If you don’t have the app, download it first. Then come back to this page and tap “Open SnapVocab” to import the course.',
+      steps: 'If you don’t have the app, download it first. Then come back to this page and tap “Open PageVocab” to import the course.',
       helpTitle: 'Didn’t open?',
-      helpBody: 'Browsers built into apps such as LINE may block it. Use the menu on screen to open this page in your browser, then tap “Open SnapVocab” again.',
+      helpBody: 'Browsers built into apps such as LINE may block it. Use the menu on screen to open this page in your browser, then tap “Open PageVocab” again.',
       external: 'Open this page in your browser',
-      ios: 'SnapVocab is only available for Android and can’t be installed on iPhone or iPad. Scan the QR code with an Android phone, or send this link to one.',
-      desktop: 'SnapVocab is only available for Android. Scan the QR code with an Android phone, or send this link to one.',
+      ios: 'PageVocab is only available for Android and can’t be installed on iPhone or iPad. Scan the QR code with an Android phone, or send this link to one.',
+      desktop: 'PageVocab is only available for Android. Scan the QR code with an Android phone, or send this link to one.',
       brokenTitle: 'This course could not be read',
       brokenBody: 'The link may be incomplete. Scan the QR code again, or ask for the link to be sent again.',
       emptyTitle: 'This link has no course',
-      newerTitle: 'SnapVocab needs an update',
+      newerTitle: 'PageVocab needs an update',
       newerBody: 'This course was shared from a newer version. Update the app, then come back to this page to open it.',
       notFoundTitle: 'Page not found',
       notFoundBody: 'The address may be mistyped, or the page may have moved.',
@@ -334,6 +338,10 @@
   // ---- 網址 ----
 
   function readLink(path, hash) {
+    // # 被編碼成 %23 時，後面整段會落在路徑裡，還原後照新格式讀。
+    const encoded = /^((?:\/Studio)?\/s\/(?:index\.html)?)%23(.*)$/i.exec(path);
+    if (encoded) return readLink(encoded[1], '#' + encoded[2]);
+
     if (/^(\/Studio)?\/s\/(index\.html)?$/i.test(path)) {
       const fragment = safeDecode(hash.slice(1));
       if (fragment === '') return { kind: 'empty' };
@@ -437,7 +445,8 @@
     ['lead', 'facts', 'author', 'note', 'about', 'open', 'download', 'home', 'steps', 'help', 'external']
       .forEach(function (id) { el(id).hidden = true; });
     put('brand-name', brand);
-    el('brand-icon').style.display = brand === t.app ? '' : 'none';
+    el('brand-icon').hidden = brand !== t.app;
+    el('favicon').href = brand === t.app ? '/pagevocab-icon.png' : 'data:,';
     put('studio', brand === t.studio ? '' : t.studio);
 
     put('title', title);
