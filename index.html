@@ -219,13 +219,14 @@
   /* A card with two links: the whole card opens Google Play, the button opens the website. */
   .card.duo { position: relative; }
   .card.duo:hover { background: var(--card-hover); border-color: #e0c478; }
-  .card.duo .links { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card.duo .links { display: flex; align-items: center; }
   .card.duo a { text-decoration: none; }
   .card.duo .main::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
   .card.duo .site {
-    position: relative;
+    position: absolute;
+    top: 16px;
+    right: 16px;
     z-index: 1;
-    margin: -8px 0;
     padding: 9px 16px;
     border: 1px solid var(--accent);
     border-radius: 999px;
@@ -235,6 +236,9 @@
     line-height: 1.4;
   }
   .card.duo .site:hover { background: var(--accent); color: var(--bg); }
+  @media (max-width: 640px) {
+    .card.duo .site { top: 14px; right: 14px; padding: 9px 12px; }
+  }
 
   /* Footer */
   .footer {
